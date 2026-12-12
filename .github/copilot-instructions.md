@@ -1,9 +1,17 @@
-# General Copilot instructions
+# Copilot instructions
 
-- Inspect relevant source, configuration, documentation, and tests before making changes. Derive the project stack and conventions from the repository rather than assuming them.
-- Make the smallest change that fully addresses the request, and preserve existing behavior and established patterns.
-- Use the repository's existing tools and commands. Run focused tests or checks for changed behavior, and clearly report checks that could not be run.
-- Keep changes type-safe and handle errors explicitly. Validate inputs and avoid silent fallbacks.
-- Do not add dependencies, change generated files, or modify unrelated code unless the task requires it.
-- Never expose credentials, tokens, or other secrets in code, logs, tests, or documentation.
-- If a missing requirement materially affects behavior or architecture, ask before choosing an approach.
+## Project context
+
+This is a Read the Docs/Sphinx tutorial template for a fictional Python package, Lumache. The package example is in `lumache.py`; reStructuredText documentation is under `docs/source/`. Sphinx configuration is `docs/source/conf.py`, and `.readthedocs.yaml` builds with Python 3.10 and installs `docs/requirements.txt`.
+
+## Setup and validation
+
+Install documentation dependencies with `python -m pip install -r docs/requirements.txt`. Build HTML from the repository root with `make -C docs html`; generated output is under `docs/build/`. Sphinx doctests can be run with `make -C docs doctest` when documentation examples are present. No separate Python unit-test suite is configured.
+
+## Working guidance
+
+- Keep Sphinx references, toctrees, and API documentation consistent with `lumache.py` and the files under `docs/source/`.
+- Follow the existing reStructuredText and Sphinx configuration patterns.
+- Treat this as a tutorial/template repository; do not describe the fictional package as a production service.
+- Report documentation-build or doctest failures explicitly.
+- Never expose credentials or other secrets.
